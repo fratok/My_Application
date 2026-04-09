@@ -1,0 +1,420 @@
+<Window x:Class="HabitTrackerLab.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Менеджер привычек"
+        Width="1520"
+        Height="920"
+        MinWidth="1280"
+        MinHeight="760"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel x:Name="RootDockPanel" Background="#FFF7F7F7">
+        <Menu x:Name="MainMenu" DockPanel.Dock="Top" Background="White">
+            <MenuItem Header="_Файл">
+                <MenuItem Header="Сохранить" Click="SaveDataMenuItem_Click" />
+                <MenuItem Header="Загрузить" Click="LoadDataMenuItem_Click" />
+                <Separator />
+                <MenuItem Header="Выход" Click="ExitMenuItem_Click" />
+            </MenuItem>
+            <MenuItem Header="_Правка">
+                <MenuItem Header="Копировать" Click="CopyMenuItem_Click" />
+                <MenuItem Header="Вставить" Click="PasteMenuItem_Click" />
+            </MenuItem>
+            <MenuItem Header="_Вид">
+                <MenuItem Header="Светлая тема" Click="LightThemeMenuItem_Click" />
+                <MenuItem Header="Темная тема" Click="DarkThemeMenuItem_Click" />
+            </MenuItem>
+        </Menu>
+        <ToolBarTray DockPanel.Dock="Top" Background="#FFF1F1F1">
+            <ToolBar Header="Основные действия">
+                <Button Padding="10,4" Click="SaveProfileButton_Click">Сохранить профиль</Button>
+                <Button Padding="10,4" Click="LoadDataMenuItem_Click">Загрузить данные</Button>
+                <Button Padding="10,4" Click="LoadAvatarButton_Click">Загрузить аватар</Button>
+                <Separator />
+                <Button Padding="10,4" Click="LightThemeMenuItem_Click">Светлая тема</Button>
+                <Button Padding="10,4" Click="DarkThemeMenuItem_Click">Темная тема</Button>
+            </ToolBar>
+        </ToolBarTray>
+        <StatusBar x:Name="MainStatusBar" DockPanel.Dock="Bottom">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusTextBlock" Text="Готово к работе." />
+            </StatusBarItem>
+            <Separator />
+            <StatusBarItem>
+                <TextBlock x:Name="DateStatusTextBlock" />
+            </StatusBarItem>
+        </StatusBar>
+        <Grid Margin="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="380" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="360" />
+            </Grid.ColumnDefinitions>
+            <Border x:Name="LeftPanelBorder"
+                    Grid.Column="0"
+                    Margin="0,0,12,0"
+                    Padding="12"
+                    Background="White"
+                    BorderBrush="#FFD9D9D9"
+                    BorderThickness="1"
+                    CornerRadius="12">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top"
+                               Margin="0,0,0,10"
+                               FontSize="20"
+                               FontWeight="SemiBold"
+                               Text="Профиль пользователя" />
+                    <TabControl x:Name="NavigationTabControl" SelectionChanged="NavigationTabControl_SelectionChanged">
+                        <TabItem Header="Личные данные">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel Margin="8">
+                                    <GroupBox Margin="0,0,0,12" Header="Основная информация">
+                                        <Grid Margin="10">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="150" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Label Grid.Row="0" Grid.Column="0" Content="Имя:" />
+                                            <TextBox x:Name="FirstNameTextBox" Grid.Row="0" Grid.Column="1" Margin="0,4,0,6" />
+                                            <Label Grid.Row="1" Grid.Column="0" Content="Фамилия:" />
+                                            <TextBox x:Name="LastNameTextBox" Grid.Row="1" Grid.Column="1" Margin="0,4,0,6" />
+                                            <Label Grid.Row="2" Grid.Column="0" Content="Пароль:" />
+                                            <PasswordBox x:Name="PasswordInput" Grid.Row="2" Grid.Column="1" Margin="0,4,0,6" />
+                                            <Label Grid.Row="3" Grid.Column="0" Content="Дата рождения:" />
+                                            <DatePicker x:Name="BirthDatePicker" Grid.Row="3" Grid.Column="1" Margin="0,4,0,6" />
+                                            <Label Grid.Row="4" Grid.Column="0" Content="Образование:" />
+                                            <ComboBox x:Name="EducationComboBox" Grid.Row="4" Grid.Column="1" Margin="0,4,0,0">
+                                                <ComboBoxItem Content="Среднее" />
+                                                <ComboBoxItem Content="Среднее специальное" />
+                                                <ComboBoxItem Content="Высшее" />
+                                                <ComboBoxItem Content="Аспирантура" />
+                                            </ComboBox>
+                                        </Grid>
+                                    </GroupBox>
+                                    <GroupBox Margin="0,0,0,12" Header="Дополнительные данные">
+                                        <StackPanel Margin="10">
+                                            <TextBlock Margin="0,0,0,8"
+                                                       FontWeight="SemiBold"
+                                                       Text="Хобби (можно выбрать несколько):" />
+                                            <ListBox x:Name="HobbyListBox" Height="110" SelectionMode="Multiple">
+                                                <ListBoxItem Content="Спорт" />
+                                                <ListBoxItem Content="Чтение" />
+                                                <ListBoxItem Content="Музыка" />
+                                                <ListBoxItem Content="Программирование" />
+                                                <ListBoxItem Content="Путешествия" />
+                                            </ListBox>
+                                            <TextBlock Margin="0,12,0,8"
+                                                       FontWeight="SemiBold"
+                                                       Text="Уровень активности:" />
+                                            <StackPanel Orientation="Horizontal">
+                                                <RadioButton x:Name="LowActivityRadioButton"
+                                                             GroupName="ActivityLevel"
+                                                             Margin="0,0,16,0"
+                                                             Content="Низкий" />
+                                                <RadioButton x:Name="MediumActivityRadioButton"
+                                                             GroupName="ActivityLevel"
+                                                             Margin="0,0,16,0"
+                                                             Content="Средний" />
+                                                <RadioButton x:Name="HighActivityRadioButton"
+                                                             GroupName="ActivityLevel"
+                                                             Content="Высокий" />
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </GroupBox>
+                                    <Border Padding="10"
+                                            Background="#FFF9FBFF"
+                                            BorderBrush="#FFE0E8F5"
+                                            BorderThickness="1"
+                                            CornerRadius="8">
+                                        <StackPanel>
+                                            <TextBlock FontWeight="SemiBold" Text="Управление формой" />
+                                            <WrapPanel Margin="0,10,0,0">
+                                                <Button Width="120" Margin="0,0,8,8" Click="SaveProfileButton_Click" Content="Сохранить" />
+                                                <Button Width="120" Margin="0,0,8,8" Click="ResetButton_Click" Content="Сброс" />
+                                                <Button Width="120" Margin="0,0,8,8" Click="LoadAvatarButton_Click" Content="Аватар" />
+                                            </WrapPanel>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </TabItem>
+                        <TabItem Header="Привычки">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel Margin="8">
+                                    <TextBlock FontSize="16" FontWeight="SemiBold" Text="Добавление и анализ привычек" />
+                                    <TextBlock Margin="0,6,0,12"
+                                               Foreground="#FF5E5E5E"
+                                               Text="Добавьте новую привычку и управляйте ежедневным прогрессом." />
+                                    <Grid Margin="0,0,0,12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox x:Name="NewHabitTextBox" Grid.Column="0" Margin="0,0,8,0" VerticalContentAlignment="Center" />
+                                        <Button Grid.Column="1" Padding="12,6" Click="AddHabitButton_Click" Content="Добавить" />
+                                    </Grid>
+                                    <Border Padding="10"
+                                            Background="#FFF8FFF6"
+                                            BorderBrush="#FFD8E8D2"
+                                            BorderThickness="1"
+                                            CornerRadius="8">
+                                        <StackPanel>
+                                            <TextBlock FontWeight="SemiBold" Text="Быстрая настройка показателей" />
+                                            <TextBlock Margin="0,6,0,10"
+                                                       Text="RepeatButton позволяет быстро изменить продуктивность без ручного ввода." />
+                                            <WrapPanel>
+                                                <RepeatButton Width="150" Height="34" Margin="0,0,8,8" Click="DecreaseProductivityRepeatButton_Click" Content="-5 к продуктивности" />
+                                                <RepeatButton Width="150" Height="34" Margin="0,0,8,8" Click="IncreaseProductivityRepeatButton_Click" Content="+5 к продуктивности" />
+                                                <RepeatButton Width="170" Height="34" Margin="0,0,8,8" Click="IncreaseSatisfactionRepeatButton_Click" Content="+5 к удовлетворенности" />
+                                            </WrapPanel>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </TabItem>
+                        <TabItem Header="Статистика">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel Margin="8">
+                                    <GroupBox Header="Настройки отображения">
+                                        <StackPanel Margin="10">
+                                            <CheckBox x:Name="NotificationsCheckBox" Margin="0,0,0,8" Content="Получать уведомления" />
+                                            <CheckBox x:Name="PublicStatisticsCheckBox" Margin="0,0,0,8" Content="Показывать статистику публично" />
+                                            <CheckBox x:Name="AutoSaveCheckBox" Margin="0,0,0,8" Content="Автосохранение" />
+                                            <ToggleButton x:Name="EditModeToggleButton"
+                                                          Width="220"
+                                                          Margin="0,8,0,0"
+                                                          Checked="EditModeToggleButton_Checked"
+                                                          Unchecked="EditModeToggleButton_Unchecked"
+                                                          Content="Режим редактирования" />
+                                        </StackPanel>
+                                    </GroupBox>
+                                    <Border Margin="0,12,0,0"
+                                            Padding="10"
+                                            Background="#FFFFFBF2"
+                                            BorderBrush="#FFF0DFB5"
+                                            BorderThickness="1"
+                                            CornerRadius="8">
+                                        <StackPanel>
+                                            <TextBlock FontWeight="SemiBold" Text="Краткая сводка" />
+                                            <TextBlock x:Name="ProfileSummaryTextBlock" Margin="0,8,0,0" TextWrapping="Wrap" />
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </TabItem>
+                    </TabControl>
+                </DockPanel>
+            </Border>
+            <Border x:Name="CenterPanelBorder"
+                    Grid.Column="1"
+                    Margin="0,0,12,0"
+                    Padding="12"
+                    Background="White"
+                    BorderBrush="#FFD9D9D9"
+                    BorderThickness="1"
+                    CornerRadius="12">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Row="0">
+                        <TextBlock FontSize="20" FontWeight="SemiBold" Text="Анализ ежедневных привычек" />
+                        <TextBlock Margin="0,4,0,12"
+                                   Foreground="#FF5E5E5E"
+                                   Text="Оценивайте текущий день, добавляйте заметки и отмечайте выполненные задачи." />
+                    </StackPanel>
+                    <Grid Grid.Row="1" Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0"
+                                Margin="0,0,10,0"
+                                Padding="10"
+                                Background="#FFF9FAFD"
+                                BorderBrush="#FFE2E8F0"
+                                BorderThickness="1"
+                                CornerRadius="10">
+                            <StackPanel>
+                                <Label Content="Продуктивность" />
+                                <Slider x:Name="ProductivitySlider" Minimum="0" Maximum="100" TickFrequency="10" ValueChanged="ProductivitySlider_ValueChanged" />
+                                <TextBlock x:Name="ProductivityValueTextBlock" Margin="0,6,0,0" Text="0%" />
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="1"
+                                Padding="10"
+                                Background="#FFF9FAFD"
+                                BorderBrush="#FFE2E8F0"
+                                BorderThickness="1"
+                                CornerRadius="10">
+                            <StackPanel>
+                                <Label Content="Удовлетворенность" />
+                                <Slider x:Name="SatisfactionSlider" Minimum="0" Maximum="100" TickFrequency="10" ValueChanged="SatisfactionSlider_ValueChanged" />
+                                <TextBlock x:Name="SatisfactionValueTextBlock" Margin="0,6,0,0" Text="0%" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                    <Border Grid.Row="2"
+                            Margin="0,0,0,12"
+                            Padding="12"
+                            Background="#FFF8FBFF"
+                            BorderBrush="#FFDCE5F2"
+                            BorderThickness="1"
+                            CornerRadius="10">
+                        <StackPanel>
+                            <TextBlock FontWeight="SemiBold" Text="Текущий прогресс дня" />
+                            <ProgressBar x:Name="DailyProgressBar" Height="22" Margin="0,10,0,0" Minimum="0" Maximum="100" />
+                            <TextBlock x:Name="ProgressDescriptionTextBlock"
+                                       Margin="0,8,0,0"
+                                       Text="Заполните показатели и отметьте выполненные привычки." />
+                        </StackPanel>
+                    </Border>
+                    <Grid Grid.Row="3">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="220" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.1*" />
+                            <ColumnDefinition Width="0.9*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Row="0"
+                                Grid.Column="0"
+                                Margin="0,0,10,10"
+                                Padding="10"
+                                Background="#FFFCFCFC"
+                                BorderBrush="#FFE2E2E2"
+                                BorderThickness="1"
+                                CornerRadius="10">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Margin="0,0,0,8" FontWeight="SemiBold" Text="Заметки по привычкам" />
+                                <RichTextBox x:Name="NotesRichTextBox" VerticalScrollBarVisibility="Auto" />
+                            </DockPanel>
+                        </Border>
+                        <Border Grid.Row="0"
+                                Grid.Column="1"
+                                Margin="0,0,0,10"
+                                Padding="10"
+                                Background="#FFFCFCFC"
+                                BorderBrush="#FFE2E2E2"
+                                BorderThickness="1"
+                                CornerRadius="10">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Margin="0,0,0,8" FontWeight="SemiBold" Text="Календарь активности" />
+                                <Calendar x:Name="HabitCalendar" SelectedDatesChanged="HabitCalendar_SelectedDatesChanged" />
+                            </DockPanel>
+                        </Border>
+                        <Border Grid.Row="1"
+                                Grid.Column="0"
+                                Grid.ColumnSpan="2"
+                                Padding="10"
+                                Background="#FFFCFCFC"
+                                BorderBrush="#FFE2E2E2"
+                                BorderThickness="1"
+                                CornerRadius="10">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Margin="0,0,0,8" FontWeight="SemiBold" Text="Список привычек" />
+                                <DataGrid x:Name="HabitsDataGrid"
+                                          AutoGenerateColumns="False"
+                                          CanUserAddRows="False"
+                                          CellEditEnding="HabitsDataGrid_CellEditEnding"
+                                          CurrentCellChanged="HabitsDataGrid_CurrentCellChanged"
+                                          ItemsSource="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=Habits}">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Width="*" Binding="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Header="Привычка" />
+                                        <DataGridTextColumn Width="140" Binding="{Binding PlannedTime, UpdateSourceTrigger=PropertyChanged}" Header="Время" />
+                                        <DataGridCheckBoxColumn Width="120" Binding="{Binding IsCompleted, UpdateSourceTrigger=PropertyChanged}" Header="Выполнено" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </DockPanel>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </Border>
+            <Border x:Name="RightPanelBorder"
+                    Grid.Column="2"
+                    Padding="12"
+                    Background="White"
+                    BorderBrush="#FFD9D9D9"
+                    BorderThickness="1"
+                    CornerRadius="12">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock FontSize="20" FontWeight="SemiBold" Text="Статистика и управление" />
+                        <TextBlock Margin="0,4,0,12"
+                                   Foreground="#FF5E5E5E"
+                                   Text="Панель визуализации, категорий и быстрых действий." />
+                        <Border Padding="10"
+                                Background="#FFF9FAFD"
+                                BorderBrush="#FFE2E8F0"
+                                BorderThickness="1"
+                                CornerRadius="10">
+                            <StackPanel>
+                                <Image x:Name="AvatarImage" Height="160" Margin="0,0,0,8" Stretch="Uniform" />
+                                <TextBlock x:Name="AvatarStatusTextBlock" HorizontalAlignment="Center" Text="Аватар пока не загружен" />
+                                <Button Margin="0,10,0,0" Click="LoadAvatarButton_Click" Content="Загрузить изображение" />
+                            </StackPanel>
+                        </Border>
+                        <Border x:Name="AdditionalPanelBorder"
+                                Margin="0,12,0,12"
+                                Padding="10"
+                                Background="#FFF7FFF5"
+                                BorderBrush="#FFD8E8D2"
+                                BorderThickness="1"
+                                CornerRadius="10">
+                            <StackPanel>
+                                <TextBlock FontWeight="SemiBold" Text="Дополнительная панель" />
+                                <WrapPanel Margin="0,8,0,0">
+                                    <Button Width="140" Margin="0,0,8,8" Click="SaveDataMenuItem_Click" Content="Сохранить JSON" />
+                                    <Button Width="140" Margin="0,0,8,8" Click="LoadDataMenuItem_Click" Content="Загрузить JSON" />
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+                        <Border Margin="0,0,0,12"
+                                Padding="10"
+                                Background="#FFFCFCFC"
+                                BorderBrush="#FFE2E2E2"
+                                BorderThickness="1"
+                                CornerRadius="10">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Margin="0,0,0,8" FontWeight="SemiBold" Text="Категории привычек" />
+                                <TreeView x:Name="HabitCategoriesTreeView" />
+                            </DockPanel>
+                        </Border>
+                        <Border Padding="10"
+                                Background="#FFFCFCFC"
+                                BorderBrush="#FFE2E2E2"
+                                BorderThickness="1"
+                                CornerRadius="10">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Margin="0,0,0,8" FontWeight="SemiBold" Text="Статистика по дням" />
+                                <ListView x:Name="StatisticsListView"
+                                          ItemsSource="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=DailyStatistics}">
+                                    <ListView.View>
+                                        <GridView>
+                                            <GridViewColumn Width="110" DisplayMemberBinding="{Binding DayName}" Header="День" />
+                                            <GridViewColumn Width="85" DisplayMemberBinding="{Binding CompletedDisplay}" Header="Выполнено" />
+                                            <GridViewColumn Width="90" DisplayMemberBinding="{Binding CompletionRateDisplay}" Header="Успех" />
+                                        </GridView>
+                                    </ListView.View>
+                                </ListView>
+                            </DockPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </DockPanel>
+</Window>
