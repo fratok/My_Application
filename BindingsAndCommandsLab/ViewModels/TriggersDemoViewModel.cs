@@ -1,92 +1,36 @@
-using BindingsAndCommandsLab.Common;
-using System.Windows.Input;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 
 namespace BindingsAndCommandsLab.ViewModels;
 
 /// <summary>
 /// Demonstrates different trigger types.
 /// </summary>
-public sealed class TriggersDemoViewModel : ObservableObject
+public partial class TriggersDemoViewModel : ObservableObject
 {
     /// <summary>
     /// Stores whether the card is marked as important.
     /// </summary>
-    private bool _isImportant;
+    [ObservableProperty]
+    private bool isImportant;
 
     /// <summary>
     /// Stores whether focus mode is enabled.
     /// </summary>
-    private bool _focusModeEnabled;
+    [ObservableProperty]
+    private bool focusModeEnabled;
 
     /// <summary>
     /// Stores whether the user has premium mode.
     /// </summary>
-    private bool _premiumEnabled;
+    [ObservableProperty]
+    private bool premiumEnabled;
 
     /// <summary>
     /// Stores the current intensity.
     /// </summary>
-    private int _intensity = 35;
-
-    /// <summary>
-    /// Initializes a new triggers demo instance.
-    /// </summary>
-    public TriggersDemoViewModel()
-    {
-        ToggleImportantCommand = new RelayCommand(_ => IsImportant = !IsImportant);
-        ToggleFocusModeCommand = new RelayCommand(_ => FocusModeEnabled = !FocusModeEnabled);
-        TogglePremiumCommand = new RelayCommand(_ => PremiumEnabled = !PremiumEnabled);
-        IncreaseIntensityCommand = new RelayCommand(_ => Intensity = Intensity >= 100 ? 10 : Intensity + 15);
-        ResetCommand = new RelayCommand(_ => ResetValues());
-    }
-
-    /// <summary>
-    /// Gets or sets a value indicating whether the card is important.
-    /// </summary>
-    public bool IsImportant
-    {
-        get => _isImportant;
-        set
-        {
-            if (SetProperty(ref _isImportant, value))
-            {
-                OnPropertyChanged(nameof(IsStatusHot));
-            }
-        }
-    }
-
-    /// <summary>
-    /// Gets or sets a value indicating whether focus mode is enabled.
-    /// </summary>
-    public bool FocusModeEnabled
-    {
-        get => _focusModeEnabled;
-        set => SetProperty(ref _focusModeEnabled, value);
-    }
-
-    /// <summary>
-    /// Gets or sets a value indicating whether premium mode is enabled.
-    /// </summary>
-    public bool PremiumEnabled
-    {
-        get => _premiumEnabled;
-        set => SetProperty(ref _premiumEnabled, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the current intensity.
-    /// </summary>
-    public int Intensity
-    {
-        get => _intensity;
-        set
-        {
-            if (SetProperty(ref _intensity, value))
-            {
-                OnPropertyChanged(nameof(IsStatusHot));
-            }
-        }
-    }
+    [ObservableProperty]
+    private int intensity = 35;
 
     /// <summary>
     /// Gets a value indicating whether the status is hot.
@@ -94,34 +38,64 @@ public sealed class TriggersDemoViewModel : ObservableObject
     public bool IsStatusHot => IsImportant && Intensity >= 70;
 
     /// <summary>
-    /// Gets the command that toggles the importance state.
+    /// Keeps the calculated property in sync after importance changes.
     /// </summary>
-    public ICommand ToggleImportantCommand { get; }
+    /// <param name="value">Contains the new property value.</param>
+    partial void OnIsImportantChanged(bool value)
+    {
+        OnPropertyChanged(nameof(IsStatusHot));
+    }
 
     /// <summary>
-    /// Gets the command that toggles focus mode.
+    /// Keeps the calculated property in sync after intensity changes.
     /// </summary>
-    public ICommand ToggleFocusModeCommand { get; }
+    /// <param name="value">Contains the new property value.</param>
+    partial void OnIntensityChanged(int value)
+    {
+        OnPropertyChanged(nameof(IsStatusHot));
+    }
 
     /// <summary>
-    /// Gets the command that toggles premium mode.
+    /// Toggles the importance state.
     /// </summary>
-    public ICommand TogglePremiumCommand { get; }
+    [RelayCommand]
+    private void ToggleImportant()
+    {
+        IsImportant = !IsImportant;
+    }
 
     /// <summary>
-    /// Gets the command that increases the intensity.
+    /// Toggles focus mode.
     /// </summary>
-    public ICommand IncreaseIntensityCommand { get; }
+    [RelayCommand]
+    private void ToggleFocusMode()
+    {
+        FocusModeEnabled = !FocusModeEnabled;
+    }
 
     /// <summary>
-    /// Gets the command that resets the trigger demonstration.
+    /// Toggles premium mode.
     /// </summary>
-    public ICommand ResetCommand { get; }
+    [RelayCommand]
+    private void TogglePremium()
+    {
+        PremiumEnabled = !PremiumEnabled;
+    }
+
+    /// <summary>
+    /// Increases the intensity value.
+    /// </summary>
+    [RelayCommand]
+    private void IncreaseIntensity()
+    {
+        Intensity = Intensity >= 100 ? 10 : Intensity + 15;
+    }
 
     /// <summary>
     /// Restores the default trigger state.
     /// </summary>
-    private void ResetValues()
+    [RelayCommand]
+    private void Reset()
     {
         IsImportant = false;
         FocusModeEnabled = false;

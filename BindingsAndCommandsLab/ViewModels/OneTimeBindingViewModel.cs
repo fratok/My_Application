@@ -1,63 +1,29 @@
-using BindingsAndCommandsLab.Common;
-using System.Windows.Input;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 
 namespace BindingsAndCommandsLab.ViewModels;
 
 /// <summary>
 /// Demonstrates one-time bindings.
 /// </summary>
-public sealed class OneTimeBindingViewModel : ObservableObject
+public partial class OneTimeBindingViewModel : ObservableObject
 {
     /// <summary>
     /// Stores the snapshot source text.
     /// </summary>
-    private string _snapshotSourceText = "Начальное значение модели";
+    [ObservableProperty]
+    private string snapshotSourceText = "Начальное значение модели";
 
     /// <summary>
     /// Stores the snapshot version.
     /// </summary>
-    private int _version = 1;
-
-    /// <summary>
-    /// Initializes a new one-time binding demo instance.
-    /// </summary>
-    public OneTimeBindingViewModel()
-    {
-        ChangeSourceCommand = new RelayCommand(_ => ChangeSource());
-        ResetCommand = new RelayCommand(_ => ResetValues());
-    }
-
-    /// <summary>
-    /// Gets or sets the snapshot source text.
-    /// </summary>
-    public string SnapshotSourceText
-    {
-        get => _snapshotSourceText;
-        set => SetProperty(ref _snapshotSourceText, value);
-    }
-
-    /// <summary>
-    /// Gets or sets the snapshot version.
-    /// </summary>
-    public int Version
-    {
-        get => _version;
-        set => SetProperty(ref _version, value);
-    }
-
-    /// <summary>
-    /// Gets the command that changes the source text.
-    /// </summary>
-    public ICommand ChangeSourceCommand { get; }
-
-    /// <summary>
-    /// Gets the command that resets the source text.
-    /// </summary>
-    public ICommand ResetCommand { get; }
+    [ObservableProperty]
+    private int version = 1;
 
     /// <summary>
     /// Updates the source to a new value.
     /// </summary>
+    [RelayCommand]
     private void ChangeSource()
     {
         Version++;
@@ -67,7 +33,8 @@ public sealed class OneTimeBindingViewModel : ObservableObject
     /// <summary>
     /// Restores the initial values.
     /// </summary>
-    private void ResetValues()
+    [RelayCommand]
+    private void Reset()
     {
         SnapshotSourceText = "Начальное значение модели";
         Version = 1;

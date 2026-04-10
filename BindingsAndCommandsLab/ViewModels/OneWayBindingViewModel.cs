@@ -1,57 +1,40 @@
-using BindingsAndCommandsLab.Common;
-using System.Windows.Input;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 
 namespace BindingsAndCommandsLab.ViewModels;
 
 /// <summary>
 /// Demonstrates one-way and one-way-to-source bindings.
 /// </summary>
-public sealed class OneWayBindingViewModel : ObservableObject
+public partial class OneWayBindingViewModel : ObservableObject
 {
     /// <summary>
     /// Stores the completion percentage.
     /// </summary>
-    private double _completion = 35;
+    [ObservableProperty]
+    private double completion = 35;
 
     /// <summary>
     /// Stores the text collected with one-way-to-source mode.
     /// </summary>
-    private string _sourceOnlyText = "Текст пока не передан";
+    [ObservableProperty]
+    private string sourceOnlyText = "Текст пока не передан";
 
     /// <summary>
-    /// Initializes a new one-way binding demo instance.
+    /// Loads a new dashboard state.
     /// </summary>
-    public OneWayBindingViewModel()
+    [RelayCommand]
+    private void LoadDashboard()
     {
-        LoadDashboardCommand = new RelayCommand(_ => Completion = 88);
-        ReplaceSourceOnlyTextCommand = new RelayCommand(_ => SourceOnlyText = "Модель изменила строку, но TextBox ее не примет обратно");
+        Completion = 88;
     }
 
     /// <summary>
-    /// Gets or sets the completion percentage.
+    /// Replaces the one-way-to-source value from code.
     /// </summary>
-    public double Completion
+    [RelayCommand]
+    private void ReplaceSourceOnlyText()
     {
-        get => _completion;
-        set => SetProperty(ref _completion, value);
+        SourceOnlyText = "Модель изменила строку, но TextBox ее не примет обратно";
     }
-
-    /// <summary>
-    /// Gets or sets the one-way-to-source text.
-    /// </summary>
-    public string SourceOnlyText
-    {
-        get => _sourceOnlyText;
-        set => SetProperty(ref _sourceOnlyText, value);
-    }
-
-    /// <summary>
-    /// Gets the command that loads a new dashboard state.
-    /// </summary>
-    public ICommand LoadDashboardCommand { get; }
-
-    /// <summary>
-    /// Gets the command that replaces the one-way-to-source value.
-    /// </summary>
-    public ICommand ReplaceSourceOnlyTextCommand { get; }
 }
