@@ -1,0 +1,157 @@
+<UserControl x:Class="BindingsAndCommandsLab.Views.TriggersDemoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d">
+    <UserControl.Resources>
+        <Style x:Key="FocusTriggerTextBoxStyle" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+            <Setter Property="BorderBrush" Value="{StaticResource AccentSoftBrush}" />
+            <Style.Triggers>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+                    <Setter Property="Background" Value="#FFFFF5EF" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="DataTriggerCardStyle" TargetType="Border" BasedOn="{StaticResource CardBorderStyle}">
+            <Setter Property="Background" Value="{StaticResource PanelBrush}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsImportant}" Value="True">
+                    <Setter Property="Background" Value="#FFFCE6DA" />
+                    <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="HoverMultiTriggerButtonStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="#FF6A5B55" />
+            <Style.Triggers>
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsMouseOver" Value="True" />
+                        <Condition Property="IsPressed" Value="False" />
+                    </MultiTrigger.Conditions>
+                    <Setter Property="Background" Value="#FF3F8F6B" />
+                </MultiTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="MultiDataCardStyle" TargetType="Border" BasedOn="{StaticResource CardBorderStyle}">
+            <Setter Property="Background" Value="{StaticResource PanelBrush}" />
+            <Style.Triggers>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding PremiumEnabled}" Value="True" />
+                        <Condition Binding="{Binding FocusModeEnabled}" Value="True" />
+                    </MultiDataTrigger.Conditions>
+                    <Setter Property="Background" Value="#FFE7F2EC" />
+                    <Setter Property="BorderBrush" Value="{StaticResource SuccessBrush}" />
+                </MultiDataTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="6">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Row="0"
+                       Grid.ColumnSpan="2"
+                       Margin="0,0,0,14"
+                       Style="{StaticResource CaptionTextStyle}"
+                       Text="На вкладке показаны Trigger, DataTrigger, MultiTrigger, MultiDataTrigger и EventTrigger. Кнопки меняют состояние только через команды." />
+
+            <Border Grid.Row="1" Grid.Column="0" Margin="0,0,10,12" Style="{StaticResource CardBorderStyle}">
+                <StackPanel>
+                    <TextBlock FontSize="20" FontWeight="SemiBold" Text="Trigger и MultiTrigger" />
+                    <TextBlock Margin="0,6,0,14"
+                               Style="{StaticResource CaptionTextStyle}"
+                               Text="Обычный Trigger реагирует на фокус TextBox, а MultiTrigger — на наведение и нажатие кнопки." />
+
+                    <TextBox Style="{StaticResource FocusTriggerTextBoxStyle}" Text="Щелкните в это поле" />
+                    <Button Style="{StaticResource HoverMultiTriggerButtonStyle}" Content="Наведи курсор" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="1" Grid.Column="1" Margin="10,0,0,12" Style="{StaticResource DataTriggerCardStyle}">
+                <StackPanel>
+                    <TextBlock FontSize="20" FontWeight="SemiBold" Text="DataTrigger" />
+                    <TextBlock Margin="0,6,0,14"
+                               Style="{StaticResource CaptionTextStyle}"
+                               Text="Карточка меняет цвет, когда свойство IsImportant становится истинным." />
+
+                    <TextBlock Text="{Binding IsImportant, StringFormat=IsImportant: {0}}" />
+                    <TextBlock Margin="0,4,0,10"
+                               Text="{Binding IsStatusHot, StringFormat=Комбинированный статус hot: {0}}" />
+                    <WrapPanel>
+                        <Button Command="{Binding ToggleImportantCommand}" Content="Сменить важность" />
+                        <Button Command="{Binding IncreaseIntensityCommand}" Background="#FF6A5B55" Content="Повысить интенсивность" />
+                    </WrapPanel>
+                    <ProgressBar Maximum="100" Value="{Binding Intensity}" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="2" Grid.Column="0" Margin="0,0,10,0" Style="{StaticResource MultiDataCardStyle}">
+                <StackPanel>
+                    <TextBlock FontSize="20" FontWeight="SemiBold" Text="MultiDataTrigger" />
+                    <TextBlock Margin="0,6,0,14"
+                               Style="{StaticResource CaptionTextStyle}"
+                               Text="Стиль карточки меняется только если одновременно включены PremiumEnabled и FocusModeEnabled." />
+
+                    <TextBlock Text="{Binding PremiumEnabled, StringFormat=PremiumEnabled: {0}}" />
+                    <TextBlock Text="{Binding FocusModeEnabled, StringFormat=FocusModeEnabled: {0}}" />
+                    <WrapPanel Margin="0,10,0,0">
+                        <Button Command="{Binding TogglePremiumCommand}" Content="Переключить premium" />
+                        <Button Command="{Binding ToggleFocusModeCommand}" Background="#FF6A5B55" Content="Переключить focus mode" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="2" Grid.Column="1" Margin="10,0,0,0" Style="{StaticResource CardBorderStyle}">
+                <StackPanel>
+                    <TextBlock FontSize="20" FontWeight="SemiBold" Text="EventTrigger" />
+                    <TextBlock Margin="0,6,0,14"
+                               Style="{StaticResource CaptionTextStyle}"
+                               Text="EventTrigger запускает анимацию при нажатии кнопки. Кнопка Reset работает через команду и возвращает модель к исходному состоянию." />
+
+                    <Button x:Name="PulseButton" Content="Запустить анимацию" />
+                    <Border x:Name="AnimatedBadge"
+                            Margin="0,8,0,12"
+                            Padding="18"
+                            Background="{StaticResource AccentSoftBrush}"
+                            CornerRadius="14">
+                        <Border.Triggers>
+                            <EventTrigger RoutedEvent="Button.Click" SourceName="PulseButton">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="AnimatedBadge"
+                                                         Storyboard.TargetProperty="Opacity"
+                                                         From="1"
+                                                         To="0.25"
+                                                         Duration="0:0:0.18"
+                                                         AutoReverse="True" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                        </Border.Triggers>
+                        <TextBlock HorizontalAlignment="Center"
+                                   FontWeight="SemiBold"
+                                   Text="Анимируемый блок" />
+                    </Border>
+
+                    <Button Command="{Binding ResetCommand}" Background="#FF6A5B55" Content="Сбросить состояния модели" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

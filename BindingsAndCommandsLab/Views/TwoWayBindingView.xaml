@@ -1,0 +1,90 @@
+<UserControl x:Class="BindingsAndCommandsLab.Views.TwoWayBindingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="6">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Row="0"
+                       Grid.ColumnSpan="2"
+                       Margin="0,0,0,14"
+                       Style="{StaticResource CaptionTextStyle}"
+                       Text="Вкладка показывает двустороннюю привязку и три варианта UpdateSourceTrigger: PropertyChanged, LostFocus и Explicit." />
+
+            <Border Grid.Row="1" Grid.Column="0" Margin="0,0,10,0" Style="{StaticResource CardBorderStyle}">
+                <StackPanel>
+                    <TextBlock FontSize="20" FontWeight="SemiBold" Text="Двухсторонняя привязка между элементами" />
+                    <TextBlock Margin="0,6,0,14"
+                               Style="{StaticResource CaptionTextStyle}"
+                               Text="CheckBox и ToggleButton синхронизируют одно и то же состояние напрямую через ElementName." />
+
+                    <CheckBox x:Name="DirectCheckBox" Content="Включить быстрые уведомления" IsChecked="True" />
+                    <ToggleButton Margin="0,0,0,10"
+                                  Content="Тот же флаг через ToggleButton"
+                                  IsChecked="{Binding ElementName=DirectCheckBox, Path=IsChecked, Mode=TwoWay}" />
+                    <CheckBox Content="Обратная связь к ToggleButton"
+                              IsChecked="{Binding ElementName=DirectCheckBox, Path=IsChecked, Mode=TwoWay}" />
+                    <TextBlock Text="{Binding ElementName=DirectCheckBox, Path=IsChecked, StringFormat=Текущее состояние: {0}}" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="1" Grid.Column="1" Margin="10,0,0,0" Style="{StaticResource CardBorderStyle}">
+                <StackPanel>
+                    <TextBlock FontSize="20" FontWeight="SemiBold" Text="Двухсторонняя привязка через ViewModel" />
+                    <TextBlock Margin="0,6,0,14"
+                               Style="{StaticResource CaptionTextStyle}"
+                               Text="Один флаг NotificationsEnabled редактируется двумя элементами. Ниже один и тот же текст использует разные UpdateSourceTrigger." />
+
+                    <CheckBox Content="Уведомления через ViewModel" IsChecked="{Binding NotificationsEnabled, Mode=TwoWay}" />
+                    <ToggleButton Margin="0,0,0,10"
+                                  Content="ToggleButton читает то же свойство"
+                                  IsChecked="{Binding NotificationsEnabled, Mode=TwoWay}" />
+                    <TextBlock Margin="0,0,0,10"
+                               Text="{Binding NotificationsEnabled, StringFormat=Состояние модели: {0}}" />
+
+                    <GroupBox Header="UpdateSourceTrigger">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource CaptionTextStyle}" Text="PropertyChanged: модель обновляется сразу при печати." />
+                            <TextBox Text="{Binding SharedDraft, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                            <TextBlock Style="{StaticResource CaptionTextStyle}" Text="LostFocus: модель обновится после ухода фокуса." />
+                            <TextBox Text="{Binding SharedDraft, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+
+                            <TextBlock Style="{StaticResource CaptionTextStyle}" Text="Explicit: модель обновится только после команды." />
+                            <TextBox x:Name="ExplicitUpdateTextBox"
+                                     Text="{Binding SharedDraft, Mode=TwoWay, UpdateSourceTrigger=Explicit}" />
+
+                            <WrapPanel Margin="0,8,0,0">
+                                <Button Command="{Binding ApplyExplicitUpdateCommand}"
+                                        CommandParameter="{Binding ElementName=ExplicitUpdateTextBox}"
+                                        Content="Применить Explicit" />
+                                <Button Command="{Binding LoadDraftCommand}" Background="#FF6A5B55" Content="Загрузить текст" />
+                                <Button Command="{Binding ToggleNotificationsCommand}" Background="#FF3F8F6B" Content="Сменить флаг" />
+                            </WrapPanel>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <Border Margin="0,10,0,0"
+                            Padding="12"
+                            Background="#FFF6EEE8"
+                            CornerRadius="12">
+                        <StackPanel>
+                            <TextBlock FontWeight="SemiBold" Text="Текущее значение SharedDraft" />
+                            <TextBlock Margin="0,6,0,0" Text="{Binding SharedDraft}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

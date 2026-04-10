@@ -1,0 +1,72 @@
+<Window x:Class="BindingsAndCommandsLab.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewModels="clr-namespace:BindingsAndCommandsLab.ViewModels"
+        xmlns:views="clr-namespace:BindingsAndCommandsLab.Views"
+        mc:Ignorable="d"
+        Title="{Binding WindowTitle}"
+        Width="1600"
+        Height="940"
+        MinWidth="1320"
+        MinHeight="780"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Margin="0,0,0,16"
+                Style="{StaticResource CardBorderStyle}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel>
+                    <TextBlock FontSize="30" FontWeight="Bold" Text="{Binding WindowTitle}" />
+                    <TextBlock Margin="0,6,0,0"
+                               Style="{StaticResource CaptionTextStyle}"
+                               Text="В проекте показаны разные режимы привязок, команды, отличия UpdateSourceTrigger и основные типы триггеров. Каждая вкладка вынесена в отдельный элемент управления." />
+                </StackPanel>
+
+                <Border Grid.Column="1"
+                        Width="250"
+                        Margin="20,0,0,0"
+                        Background="{StaticResource AccentSoftBrush}"
+                        CornerRadius="16"
+                        Padding="16">
+                    <StackPanel>
+                        <TextBlock FontWeight="SemiBold" Text="Ветки для отчета" />
+                        <TextBlock Margin="0,8,0,0" Style="{StaticResource CaptionTextStyle}" Text="1. Без внешних библиотек" />
+                        <TextBlock Style="{StaticResource CaptionTextStyle}" Text="2. CommunityToolkit.MVVM" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Style="{StaticResource CardBorderStyle}">
+            <TabControl>
+                <TabItem Header="Привязка по умолчанию">
+                    <views:DefaultBindingView DataContext="{Binding DefaultBindingDemo}" />
+                </TabItem>
+                <TabItem Header="Двухсторонняя привязка">
+                    <views:TwoWayBindingView DataContext="{Binding TwoWayBindingDemo}" />
+                </TabItem>
+                <TabItem Header="Одноразовая привязка">
+                    <views:OneTimeBindingView DataContext="{Binding OneTimeBindingDemo}" />
+                </TabItem>
+                <TabItem Header="Односторонние привязки">
+                    <views:OneWayBindingsView DataContext="{Binding OneWayBindingDemo}" />
+                </TabItem>
+                <TabItem Header="Триггеры">
+                    <views:TriggersDemoView DataContext="{Binding TriggersDemo}" />
+                </TabItem>
+            </TabControl>
+        </Border>
+    </Grid>
+</Window>
